@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Firewall Turret</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style3.css" />
+</head>
+<body>
+<canvas id="cyber-bg-canvas"></canvas>
+
+<!-- 1. SPLASH / LOGO -->
+<div id="splash-screen" class="screen">
+  <div id="splash-logo">
+    <div class="logo-mark">
+      <div class="logo-ring"></div>
+      <div class="logo-bolt">⛨</div>
+    </div>
+    <p class="logo-org">SERVER DEFENSE SYSTEMS</p>
+  </div>
+</div>
+
+<!-- 2. TITLE (Firewall Turret wordmark) -->
+<div id="title-screen" class="screen hidden">
+  <div class="boot-lines">
+    <p class="eyebrow">SERVER DEFENSE UNIT // v1.0</p>
+    <h1>FIREWALL<span>_</span>TURRET</h1>
+  </div>
+</div>
+<!-- LOGIN / REGISTER (Dual-Panel Sliding Cyber Card) -->
+<div id="login-screen" class="screen hidden">
+  <div id="auth-card-container" class="cyber-auth-card">
+    
+    <!-- Active Form Side (Left in Login, Right in Register) -->
+    <div class="auth-form-side">
+      <div class="auth-form-inner">
+        <p class="eyebrow">ACCESS REQUIRED</p>
+        <h2 id="login-heading">DEFENDER LOGIN</h2>
+
+        <div id="identifier-toggle" class="identifier-toggle">
+          <button type="button" id="toggle-email-btn" class="toggle-btn active" data-type="email">EMAIL</button>
+          <button type="button" id="toggle-phone-btn" class="toggle-btn" data-type="phone">PHONE</button> 
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <div id="username-field" class="hidden">
+            <label for="login-username">Username</label>
+            <input id="login-username" type="text" autocomplete="username" placeholder="cyber_defender" />
+          </div>
+
+          <label for="login-identifier" id="identifier-label">Email</label>
+          <input id="login-identifier" type="email" autocomplete="email" placeholder="agent@firewall.net" required />
+          <input type="hidden" id="identifier-type" value="email" />
+
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          <p id="auth-error" class="auth-error hidden"></p>
+
+          <button type="button" id="forgot-password-btn" class="btn-link">forget password?</button>
+          <button id="auth-submit-btn" type="submit" class="btn-primary">LOG IN</button>
+        </form>
+
+        <p class="auth-toggle-line auth-toggle">
+          <span id="auth-toggle-text">No account?</span>
+          <button id="auth-toggle-btn" class="btn-link">Register</button>
+        </p>
+
+        <button id="guest-btn" class="btn-ghost">CONTINUE AS GUEST</button>
+      </div>
+    </div>
+
+    <!-- Sliding Cyber Overlay Side (Right in Login, Left in Register) -->
+    <div class="auth-overlay-side">
+      <div class="auth-overlay-bg">
+        <div class="overlay-grid-fx"></div>
+        <div class="overlay-circuit-fx"></div>
+      </div>
+      
+      <!-- Panel 1: Shown when in Login Mode (Invites user to Register) -->
+      <div class="overlay-panel overlay-panel-login">
+        <div class="overlay-shield-badge">⛨</div>
+        <h3>HELLO, DEFENDER!</h3>
+        <p>Deploying for the first time? Initialize your security credentials to begin guarding the firewall boundary.</p>
+        <button type="button" id="overlay-register-btn" class="slider-toggle-btn">REGISTER</button>
+      </div>
+
+      <!-- Panel 2: Shown when in Register Mode (Invites user to Login) -->
+      <div class="overlay-panel overlay-panel-register">
+        <div class="overlay-shield-badge">⛨</div>
+        <h3>WELCOME BACK!</h3>
+        <p>Already authorized with the defense unit? Authenticate with your existing credentials to resume operations.</p>
+        <button type="button" id="overlay-login-btn" class="slider-toggle-btn">SIGN IN</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD -->
+<div id="forgot-screen" class="screen hidden">
+  <p class="eyebrow">ACCESS RECOVERY</p>
+  <h2>RESET PASSWORD</h2>
+  <div id="forgot-identifier-toggle" class="identifier-toggle">
+    <button type="button" id="forgot-toggle-email-btn" class="toggle-btn active" data-type="email">EMAIL</button>
+    <button type="button" id="forgot-toggle-phone-btn" class="toggle-btn" data-type="phone">PHONE</button>
+  </div>
+  <form id="forgotform" class="auth-form">
+    <label for="forgot-identifier" id="forgot-identifier-label">Email</label>
+    <input id="forgot-identifier" type="email" autocomplete="email" required />
+    <input type="hidden" id="forgot-identifier-type" value="email" />
+
+    <label for="forgot-new-password">New password</label>
+    <input id="forgot-new-password" type="password" autocomplete="new-password" required minlength="6" />
+
+    <label for="forgot-confirm-password">Confirm new password</label>
+    <input id="forgot-confirm-password" type="password" autocomplete="new-password" required minlength="6" />
+
+    <p id="forgot-error" class="auth-error hidden"></p>
+    <p id="forgot-success" class="auth-error hidden" style="color:#4FD1C5;"></p>
+    <button id="forgot-submit-btn" type="submit" class="btn-primary">RESET PASSWORD</button>
+  </form>
+  <button id="forgot-back-btn" class="btn-ghost">BACK TO LOGIN</button>
+</div>
+
+<!-- 3. HOME -->
+<div id="home-screen" class="screen hidden">
+  <div class="boot-lines">
+    <p class="eyebrow">SERVER DEFENSE UNIT // v1.0</p>
+    <h1>FIREWALL<span>_</span>TURRET</h1>
+    <p class="tagline">Threat bubbles are inbound. Only one answer is legitimate — the rest are decoys spoofing your firewall.</p>
+  </div>
+  <div class="boot-actions">
+    <label for="player-name">Handle</label>
+    <input id="player-name" type="text" maxlength="16" placeholder="anon" autocomplete="off" />
+    <button id="play-btn" class="btn-primary">PLAY</button>
+    <button id="leaderboard-btn" class="btn-ghost">VIEW LEADERBOARD</button>
+    <button id="howto-btn" class="btn-ghost">HOW TO PLAY</button>
+    <button id="home-logout-btn" class="btn-ghost hidden">LOG OUT</button>
+  </div>
+</div>
+<!-- HOW TO PLAY -->
+<div id="howto-screen" class="screen hidden">
+  <p class="eyebrow">BRIEFING</p>
+  <h2 class="section-heading">HOW TO PLAY</h2>
+  <ul class="howto-list">
+    <li>Each question spawns 4 falling answer bubbles.</li>
+    <li>Click the bubble with the <strong>correct</strong> answer before it crosses the firewall line.</li>
+    <li>Wrong click = 15 damage. Correct answer sneaking past the firewall = 35 damage.</li>
+    <li>Clear 5 questions correctly to finish the level.</li>
+    <li>If your Server Integrity hits 0, the server is breached — game over.</li>
+  </ul>
+  <button id="howto-back-btn" class="btn-primary">GOT IT</button>
+</div>
+
+
+
+<!-- 4. LEVEL SELECT -->
+<div id="level-select-screen" class="screen hidden">
+  <p class="eyebrow">SELECT DEPLOYMENT</p>
+  <h2 class="section-heading">CHOOSE A LEVEL</h2>
+  <div id="level-grid">
+    <button class="level-card" data-level="1">
+      <span class="level-num">01</span>
+      <span class="level-name">Perimeter Check</span>
+      <span class="level-diff">easy</span>
+    </button>
+    <button class="level-card" data-level="2">
+      <span class="level-num">02</span>
+      <span class="level-name">Port Scan</span>
+      <span class="level-diff">easy</span>
+    </button>
+    <button class="level-card" data-level="3">
+      <span class="level-num">03</span>
+      <span class="level-name">Packet Storm</span>
+      <span class="level-diff">medium</span>
+    </button>
+    <button class="level-card" data-level="4">
+      <span class="level-num">04</span>
+      <span class="level-name">Intrusion Wave</span>
+      <span class="level-diff">medium</span>
+    </button>
+    <button class="level-card" data-level="5">
+      <span class="level-num">05</span>
+      <span class="level-name">Zero Day</span>
+      <span class="level-diff">hard</span>
+    </button>
+    <button class="level-card" data-level="6">
+      <span class="level-num">06</span>
+      <span class="level-name">Cyber Recon</span>
+      <span class="level-diff">medium</span>
+    </button>
+    <button class="level-card" data-level="7">
+      <span class="level-num">07</span>
+      <span class="level-name">Malware Defense</span>
+      <span class="level-diff">hard</span>
+    </button>
+    <button class="level-card" data-level="8">
+      <span class="level-num">08</span>
+      <span class="level-name">Crypto Shield</span>
+      <span class="level-diff">hard</span>
+    </button>
+    <button class="level-card" data-level="9">
+      <span class="level-num">09</span>
+      <span class="level-name">APT Threat</span>
+      <span class="level-diff">expert</span>
+    </button>
+    <button class="level-card" data-level="10">
+      <span class="level-num">10</span>
+      <span class="level-name">Quantum Breach</span>
+      <span class="level-diff">master</span>
+    </button>
+  </div>
+  <button id="level-back-btn" class="btn-ghost">BACK</button>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="leaderboard-screen" class="screen hidden">
+  <h2>TOP DEFENDERS</h2>
+  <ol id="leaderboard-list"></ol>
+  <button id="leaderboard-back-btn" class="btn-ghost">BACK</button>
+</div>
+
+<!-- GAME -->
+<div id="game-screen" class="screen hidden">
+  <div id="hud">
+    <div class="hud-block">
+      <span class="hud-label">LEVEL</span>
+      <span id="level-value" class="hud-value">1</span>
+    </div>
+    <div class="hud-block">
+      <span class="hud-label">SCORE</span>
+      <span id="score-value" class="hud-value">0</span>
+    </div>
+    <div id="timer-block" class="hud-block">
+      <span class="hud-label">TIME</span>
+      <span id="timer-value" class="hud-value">30s</span>
+    </div>
+    <div id="lives-block" class="hud-block">
+      <span class="hud-label">LIVES</span>
+      <span id="lives-value" class="hud-value lives-hearts">❤❤❤</span>
+    </div>
+    <div id="integrity-block" class="hud-block">
+      <span class="hud-label">INTEGRITY</span>
+      <div class="integrity-bar"><div id="integrity-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="question-bar">
+    <span class="q-eyebrow">INCOMING QUERY</span>
+    <span id="question-text">Awaiting first threat...</span>
+  </div>
+
+  <div id="play-field">
+    <!-- In-game Feedback Overlay -->
+    <div id="answer-feedback" class="answer-feedback hidden">
+      <div class="feedback-badge" id="feedback-badge">✔ CORRECT</div>
+      <div class="feedback-title" id="feedback-title">THREAT NEUTRALIZED</div>
+      <div class="feedback-answer-box" id="feedback-answer-box">
+        <span class="feedback-label">CORRECT DEFENSE PROTOCOL:</span>
+        <span class="feedback-answer-text" id="feedback-answer-text"></span>
+      </div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+    <div id="firewall-line">
+      <span class="firewall-label">FIREWALL BOUNDARY</span>
+    </div>
+    <div id="turret">
+      <div id="turret-barrel"></div>
+      <div id="turret-base"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LEVEL CLEAR -->
+<div id="levelclear-screen" class="screen hidden">
+  <p class="eyebrow">DEPLOYMENT COMPLETE</p>
+  <h2 id="levelclear-heading">LEVEL CLEARED</h2>
+  <p id="levelclear-score">Score: 0</p>
+  <button id="levelclear-submit-btn" class="btn-primary">SUBMIT SCORE</button>
+  <button id="next-level-btn" class="btn-primary">NEXT LEVEL</button>
+  <button id="levelclear-menu-btn" class="btn-ghost">LEVEL SELECT</button>
+</div>
+
+<!-- GAME OVER -->
+<div id="gameover-screen" class="screen hidden">
+  <p class="eyebrow breach-eyebrow">CONNECTION TERMINATED</p>
+  <h2 id="gameover-heading">SERVER BREACHED</h2>
+  <p id="final-score">Final score: 0</p>
+  <button id="submit-score-btn" class="btn-primary">SUBMIT SCORE</button>
+  <button id="retry-btn" class="btn-ghost">RETRY LEVEL</button>
+  <button id="gameover-menu-btn" class="btn-ghost">LEVEL SELECT</button>
+</div>
+<!-- ADMIN DASHBOARD -->
+<div id="admin-screen" class="screen hidden">
+  <p class="eyebrow">ADMIN CONSOLE</p>
+  <h2 class="section-heading">REGISTERED DEFENDERS</h2>
+  <div class="admin-table-wrap">
+    <table id="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Best Score</th>
+          <th>Levels Completed</th>
+          <th>Games Played</th>
+        </tr>
+      </thead>
+      <tbody id="admin-table-body">
+        <tr><td colspan="5">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button id="admin-logout-btn" class="btn-ghost">LOG OUT</button>
+</div>
+<audio id="sfx-correct" src="sounds/hit-correct.wav" preload="auto"></audio>
+<audio id="sfx-wrong" src="sounds/hit-wrong.wav" preload="auto"></audio>
+<audio id="sfx-levelclear" src="sounds/level-clear.wav" preload="auto"></audio>
+<audio id="sfx-gameover" src="sounds/game-over.wav" preload="auto"></audio>
+
+<script src="cyber-bg.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

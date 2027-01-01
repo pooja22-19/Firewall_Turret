@@ -1,0 +1,1506 @@
+/* ==========================================================================
+   FIREWALL TURRET - MODERN CYBERSECURITY GAME UI DESIGN SYSTEM
+   Futuristic, Interactive, Clean, and Visually Impressive
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS & CYBER VARIABLES
+   -------------------------------------------------------------------------- */
+:root {
+  /* Futuristic Color Palette */
+  --bg-deep: #040914;
+  --bg-panel: rgba(10, 19, 35, 0.78);
+  --bg-panel-solid: #0B1424;
+  --bg-panel-elevated: rgba(15, 27, 48, 0.85);
+
+  /* Cyber Glow & Accent Colors */
+  --neon-cyan: #00F0FF;
+  --neon-cyan-glow: rgba(0, 240, 255, 0.45);
+  --teal: #4FD1C5;
+  --teal-glow: rgba(79, 209, 197, 0.45);
+  --electric-blue: #00B0FF;
+  --blue-glow: rgba(0, 176, 255, 0.45);
+  --amber: #FFB800;
+  --amber-glow: rgba(255, 184, 0, 0.45);
+  --fire-orange: #FF6B35;
+  --red: #FF3366;
+  --red-glow: rgba(255, 51, 102, 0.45);
+  --emerald: #00E676;
+  --emerald-glow: rgba(0, 230, 118, 0.45);
+
+  /* Borders & Cyber Grid Lines */
+  --line: rgba(36, 56, 88, 0.65);
+  --line-bright: rgba(0, 240, 255, 0.4);
+
+  /* Typography Colors */
+  --text-main: #EDF5FF;
+  --text-dim: #8BA2C1;
+  --text-muted: #526785;
+
+  /* Typography Families */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+
+  /* Button Customization Variables (Adjust sizes & glows easily) */
+  --btn-radius: 4px;
+  --btn-pad-base: 12px 18px;
+  --btn-pad-primary: 14px 24px;
+  --btn-font-size: 13px;
+  --btn-glow-spread: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL BASE & FULL-SCREEN CANVAS BACKGROUND
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background canvas renders the interactive cyber grid, nodes & data streams */
+#cyber-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  }
+
+.hidden {
+  display: none !important;
+}
+
+/* Screen Wrapper with Smooth Fade-In Animation */
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  animation: screenEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes screenEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.988) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Subtle Vignette Overlay for Depth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle at center, transparent 40%, rgba(2, 5, 12, 0.7) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   3. MODERN FUTURISTIC CYBER BUTTON DESIGN SYSTEM
+   -------------------------------------------------------------------------- */
+
+/* Base Button Architecture */
+.btn-primary,
+.btn-ghost {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--btn-pad-base);
+  font-family: var(--font-mono);
+  font-size: var(--btn-font-size);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  border-radius: var(--btn-radius);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+
+  /* Modern Cyber Chamfered Cut-Corners */
+  clip-path: polygon(
+    8px 0%,
+    100% 0%,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0% 100%,
+    0% 8px
+  );
+}
+
+/* Active Press / Tactile Click Animation */
+.btn-primary:active,
+.btn-ghost:active {
+  transform: translateY(1.5px) scale(0.98) !important;
+}
+
+/* Focus Visible State for Accessibility */
+.btn-primary:focus-visible,
+.btn-ghost:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 3px;
+}
+
+/* Disabled & Locked States */
+.btn-primary:disabled,
+.btn-ghost:disabled,
+.btn-primary[disabled],
+.btn-ghost[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.85);
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3.1 MAIN CTA: PLAY BUTTON (#play-btn) & VICTORY (#next-level-btn)
+   Visually stands out as the ultimate primary mission objective
+   -------------------------------------------------------------------------- */
+#play-btn,
+#next-level-btn {
+  padding: var(--btn-pad-primary);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--neon-cyan);
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.18) 0%, rgba(79, 209, 197, 0.24) 100%);
+  border: 1.5px solid var(--neon-cyan);
+  box-shadow: 0 0 16px var(--neon-cyan-glow), inset 0 0 12px rgba(0, 240, 255, 0.15);
+  animation: playPulseAura 3.2s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes playPulseAura {
+  0%, 100% {
+    box-shadow: 0 0 14px var(--neon-cyan-glow), inset 0 0 8px rgba(0, 240, 255, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(0, 240, 255, 0.7), inset 0 0 18px rgba(0, 240, 255, 0.3);
+  }
+}
+
+/* Animated Diagonal Laser Beam Sweep */
+#play-btn::after,
+#next-level-btn::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: rotate(25deg);
+  pointer-events: none;
+  animation: beamSweep 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes beamSweep {
+  0%, 65% { left: -80%; }
+  100% { left: 150%; }
+}
+
+#play-btn:hover,
+#next-level-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #00F0FF 0%, #4FD1C5 100%);
+  color: #03101C;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 32px rgba(0, 240, 255, 0.9), 0 0 12px #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   3.2 DATA UPLINK & SUBMIT BUTTONS
+   (Submit Score, Reset Password, Auth Submit)
+   -------------------------------------------------------------------------- */
+#submit-score-btn,
+#levelclear-submit-btn,
+#auth-submit-btn,
+#forgot-submit-btn {
+  background: linear-gradient(135deg, rgba(0, 176, 255, 0.22) 0%, rgba(0, 240, 255, 0.26) 100%);
+  border: 1.5px solid var(--electric-blue);
+  color: #00E5FF;
+  box-shadow: 0 0 14px var(--blue-glow), inset 0 0 10px rgba(0, 176, 255, 0.15);
+}
+
+#submit-score-btn:hover,
+#levelclear-submit-btn:hover,
+#auth-submit-btn:hover,
+#forgot-submit-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #00B0FF 0%, #00F0FF 100%);
+  color: #03101C;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.8), 0 0 10px #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   3.3 TACTICAL COMBAT ALERT: RETRY BUTTON (#retry-btn)
+   Emergency defense restart with warning neon amber styling
+   -------------------------------------------------------------------------- */
+#retry-btn {
+  background: rgba(255, 184, 0, 0.12);
+  border: 1.5px solid var(--amber);
+  color: var(--amber);
+  box-shadow: 0 0 12px var(--amber-glow), inset 0 0 8px rgba(255, 184, 0, 0.1);
+}
+
+#retry-btn:hover {
+  transform: translateY(-2px);
+  background: var(--amber);
+  color: #1A1000;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 28px rgba(255, 184, 0, 0.8), 0 0 10px #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   3.4 SECONDARY BUTTONS: HOW TO PLAY, LEADERBOARD, GUEST, MENU
+   Futuristic dark glass outline with subtle neon response
+   -------------------------------------------------------------------------- */
+.btn-ghost,
+#leaderboard-btn,
+#howto-btn,
+#guest-btn,
+#levelclear-menu-btn,
+#gameover-menu-btn {
+  background: rgba(12, 22, 38, 0.65);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.btn-ghost:hover,
+#leaderboard-btn:hover,
+#howto-btn:hover,
+#guest-btn:hover,
+#levelclear-menu-btn:hover,
+#gameover-menu-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(0, 240, 255, 0.12);
+  border-color: var(--neon-cyan);
+  color: var(--text-main);
+  box-shadow: 0 0 18px var(--neon-cyan-glow);
+}
+
+/* --------------------------------------------------------------------------
+   3.5 NAVIGATION & BACK BUTTONS
+   (Back, Level Back, Leaderboard Back, Howto Back, Logout)
+   -------------------------------------------------------------------------- */
+#level-back-btn,
+#leaderboard-back-btn,
+#forgot-back-btn,
+#howto-back-btn,
+#home-logout-btn,
+#admin-logout-btn {
+  background: rgba(10, 18, 32, 0.55);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+#level-back-btn:hover,
+#leaderboard-back-btn:hover,
+#forgot-back-btn:hover,
+#howto-back-btn:hover,
+#home-logout-btn:hover,
+#admin-logout-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(79, 209, 197, 0.14);
+  border-color: var(--teal);
+  color: var(--text-main);
+  box-shadow: 0 0 16px var(--teal-glow);
+}
+
+/* --------------------------------------------------------------------------
+   4. SCREENS & TYPOGRAPHY STYLING
+   -------------------------------------------------------------------------- */
+
+/* Eyebrow Subtitles */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--teal);
+  text-shadow: 0 0 8px rgba(79, 209, 197, 0.4);
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+  margin: 4px 0 26px;
+}
+
+/* ---------- 4.1 Splash Screen ---------- */
+#splash-screen {
+  cursor: pointer;
+}
+
+.logo-mark {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--neon-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 28px var(--neon-cyan-glow), inset 0 0 14px rgba(0, 240, 255, 0.3);
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+.logo-bolt {
+  font-size: 52px;
+  color: var(--neon-cyan);
+  filter: drop-shadow(0 0 12px var(--neon-cyan));
+  animation: boltFlicker 3.5s ease-in-out infinite;
+}
+
+.logo-org {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--text-dim);
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.3);
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.08); opacity: 1; filter: drop-shadow(0 0 16px var(--neon-cyan)); }
+}
+
+@keyframes boltFlicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.6; }
+  95% { opacity: 1; }
+  97% { opacity: 0.8; }
+}
+
+/* ---------- 4.2 Boot & Home Screens ---------- */
+.boot-lines {
+  text-align: center;
+  max-width: 540px;
+}
+
+.boot-lines h1 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 7vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+  color: var(--text-main);
+  text-shadow: 0 0 24px rgba(0, 240, 255, 0.4);
+}
+
+.boot-lines h1 span {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 16px var(--neon-cyan);
+  animation: blinkCursor 1.2s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  to { visibility: hidden; }
+}
+
+.tagline {
+  color: var(--text-dim);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 28px;
+}
+
+.boot-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.boot-actions label {
+  align-self: flex-start;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#player-name {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-panel);
+  border: 1.5px solid var(--line);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  border-radius: var(--btn-radius);
+  margin-bottom: 8px;
+  outline: none;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#player-name:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 16px var(--neon-cyan-glow);
+}
+
+/* ---------- 4.3 Level Select Screen & Cards ---------- */
+#level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 620px;
+  margin-bottom: 24px;
+}
+
+.level-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--btn-radius);
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-mono);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+
+  /* Subtle cyber chamfer */
+  clip-path: polygon(
+    6px 0%,
+    100% 0%,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    0% 100%,
+    0% 6px
+  );
+}
+
+.level-card:hover {
+  border-color: var(--neon-cyan);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 18px var(--neon-cyan-glow);
+}
+
+.level-card:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+.level-card.locked {
+  opacity: 0.38 !important;
+  pointer-events: none !important;
+  filter: grayscale(1) !important;
+  border-color: rgba(30, 48, 72, 0.4) !important;
+  box-shadow: none !important;
+}
+
+.level-num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+.level-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.level-diff {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* ---------- 4.4 Level Clear Screen ---------- */
+#levelclear-screen {
+  text-align: center;
+}
+
+#levelclear-heading {
+  font-family: var(--font-display);
+  font-size: 34px;
+  color: var(--emerald);
+  text-shadow: 0 0 20px var(--emerald-glow);
+  margin: 0 0 12px;
+}
+
+#levelclear-score {
+  color: var(--text-dim);
+  font-size: 15px;
+  margin-bottom: 26px;
+}
+
+#levelclear-screen .btn-primary,
+#levelclear-screen .btn-ghost {
+  width: 240px;
+  margin-bottom: 12px;
+}
+
+/* ---------- 4.5 Leaderboard Screen ---------- */
+#leaderboard-screen h2 {
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+  color: var(--text-main);
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
+}
+
+#leaderboard-list {
+  width: min(340px, 92vw);
+  padding: 0;
+  list-style: none;
+  counter-reset: rank;
+  margin-bottom: 24px;
+}
+
+#leaderboard-list li {
+  counter-increment: rank;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--btn-radius);
+  margin-bottom: 8px;
+  font-size: 13px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.15s ease;
+}
+
+#leaderboard-list li:hover {
+  border-color: var(--line-bright);
+}
+
+#leaderboard-list li::before {
+  content: counter(rank, decimal-leading-zero) ' ';
+  color: var(--neon-cyan);
+  font-weight: 700;
+  margin-right: 12px;
+  text-shadow: 0 0 6px var(--neon-cyan-glow);
+}
+
+/* ---------- 4.6 Game Screen, HUD, & Playfield ---------- */
+#game-screen {
+  justify-content: flex-start;
+  padding: 16px 20px;
+}
+
+#hud {
+  width: 100%;
+  max-width: 740px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 18px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--btn-radius);
+  margin-bottom: 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.hud-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hud-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+#timer-value {
+  color: var(--amber);
+  text-shadow: 0 0 8px var(--amber-glow);
+  font-variant-numeric: tabular-nums;
+}
+
+#timer-value.timer-warning {
+  color: var(--red);
+  text-shadow: 0 0 12px var(--red-glow);
+  animation: timerBlink 0.6s infinite alternate;
+}
+
+@keyframes timerBlink {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.55; transform: scale(1.06); }
+}
+
+.lives-hearts {
+  color: var(--red);
+  text-shadow: 0 0 10px var(--red-glow);
+  letter-spacing: 2px;
+  font-size: 19px;
+  user-select: none;
+}
+
+#integrity-block {
+  flex: 1;
+}
+
+.integrity-bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(4, 9, 20, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+#integrity-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #00F0FF, #4FD1C5);
+  box-shadow: 0 0 10px var(--neon-cyan-glow);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+#question-bar {
+  width: 100%;
+  max-width: 740px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--btn-radius);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.q-eyebrow {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+  text-shadow: 0 0 6px var(--amber-glow);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+#question-text {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+#play-field {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  height: 560px;
+  background: radial-gradient(ellipse at top, rgba(0, 240, 255, 0.08) 0%, rgba(4, 9, 20, 0.85) 75%);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(0, 240, 255, 0.06);
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#firewall-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 64px;
+  height: 2px;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 16px var(--neon-cyan), 0 0 4px #FFFFFF;
+  animation: scan 2.4s ease-in-out infinite;
+}
+
+#firewall-line.breach-flash {
+  background: var(--red);
+  box-shadow: 0 0 24px var(--red), 0 0 8px #FFFFFF;
+}
+
+.firewall-label {
+  position: absolute;
+  right: 12px;
+  top: -18px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px var(--neon-cyan-glow);
+  font-weight: 700;
+}
+
+@keyframes scan {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+#turret {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 56px;
+}
+
+#turret-base {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 20px;
+  background: var(--bg-panel-solid);
+  border: 1.5px solid var(--neon-cyan);
+  border-radius: 4px;
+  box-shadow: 0 0 12px var(--neon-cyan-glow);
+}
+
+#turret-barrel {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  width: 6px;
+  height: 34px;
+  background: var(--neon-cyan);
+  border-radius: 2px;
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(0deg);
+  box-shadow: 0 0 12px var(--neon-cyan);
+}
+
+/* Bubbles */
+.bubble {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: 108px;
+  background: rgba(10, 18, 34, 0.88);
+  border: 2px solid var(--amber);
+  color: var(--text-main);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  line-height: 1.25;
+  user-select: none;
+  cursor: crosshair;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 16px var(--amber-glow);
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+
+.bubble:hover {
+  transform: scale(1.05);
+}
+
+.bubble.hit-correct {
+  border-color: var(--emerald);
+  background: rgba(0, 230, 118, 0.25);
+  box-shadow: 0 0 24px var(--emerald-glow);
+}
+
+.bubble.hit-wrong {
+  border-color: var(--red);
+  background: rgba(255, 51, 102, 0.25);
+  box-shadow: 0 0 24px var(--red-glow);
+}
+
+/* Correct Bubble Reveal Highlight */
+.bubble.reveal-correct {
+  border-color: var(--emerald) !important;
+  background: rgba(0, 230, 118, 0.28) !important;
+  box-shadow: 0 0 28px var(--emerald-glow), inset 0 0 16px rgba(0, 230, 118, 0.35) !important;
+  color: #FFFFFF !important;
+  animation: revealPulse 0.75s ease-in-out infinite alternate !important;
+}
+
+@keyframes revealPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+/* In-Game Answer Feedback Overlay inside #play-field */
+.answer-feedback {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(540px, 90%);
+  background: rgba(6, 12, 24, 0.94);
+  border-radius: 8px;
+  padding: 16px 22px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9);
+  animation: feedbackSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes feedbackSlideIn {
+  from { opacity: 0; transform: translate(-50%, -15px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.answer-feedback.feedback-correct {
+  border: 2px solid var(--emerald);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), 0 0 28px var(--emerald-glow);
+}
+
+.answer-feedback.feedback-wrong {
+  border: 2px solid var(--red);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), 0 0 32px var(--red-glow);
+}
+
+.feedback-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 3px 12px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.answer-feedback.feedback-correct .feedback-badge {
+  background: rgba(0, 230, 118, 0.2);
+  color: var(--emerald);
+  border: 1px solid var(--emerald);
+}
+
+.answer-feedback.feedback-wrong .feedback-badge {
+  background: rgba(255, 51, 102, 0.2);
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.feedback-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.answer-feedback.feedback-correct .feedback-title {
+  color: var(--emerald);
+  text-shadow: 0 0 10px var(--emerald-glow);
+}
+
+.answer-feedback.feedback-wrong .feedback-title {
+  color: var(--red);
+  text-shadow: 0 0 10px var(--red-glow);
+}
+
+.feedback-answer-box {
+  margin-top: 6px;
+  padding: 10px 16px;
+  background: rgba(3, 7, 16, 0.75);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: 100%;
+}
+
+.feedback-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.feedback-answer-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px var(--neon-cyan-glow);
+}
+
+.packet {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 12px var(--neon-cyan), 0 0 4px #FFFFFF;
+}
+
+/* ---------- 4.7 Game Over Screen ---------- */
+#gameover-screen {
+  text-align: center;
+}
+
+.breach-eyebrow {
+  color: var(--red);
+  text-shadow: 0 0 10px var(--red-glow);
+}
+
+#gameover-screen h2 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  margin: 0 0 12px;
+  color: var(--red);
+  text-shadow: 0 0 20px var(--red-glow);
+}
+
+#final-score {
+  color: var(--text-dim);
+  font-size: 15px;
+  margin-bottom: 26px;
+}
+
+#gameover-screen .btn-primary,
+#gameover-screen .btn-ghost {
+  width: 240px;
+  margin-bottom: 12px;
+}
+
+/* ---------- 4.8 How to Play Screen ---------- */
+.howto-list {
+  list-style: none;
+  padding: 0;
+  max-width: 480px;
+  margin: 0 0 26px;
+  text-align: left;
+}
+
+.howto-list li {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--btn-radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-dim);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.howto-list li strong {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 6px var(--neon-cyan-glow);
+}
+
+#howto-back-btn {
+  max-width: 240px;
+}
+
+/* --------------------------------------------------------------------------
+   5. AUTHENTICATION & SLIDING DUAL-PANEL CARD (LOGIN / REGISTER / FORGOT)
+   -------------------------------------------------------------------------- */
+
+/* Dual-Panel Sliding Cyber Card Container */
+.cyber-auth-card {
+  position: relative;
+  width: min(840px, 94vw);
+  min-height: 530px;
+  background: rgba(8, 16, 32, 0.86);
+  border-radius: 16px;
+  border: 1.5px solid rgba(0, 240, 255, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 240, 255, 0.2);
+  overflow: hidden;
+  display: flex;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: box-shadow 0.3s ease;
+}
+
+.cyber-auth-card:hover {
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.9), 0 0 45px rgba(0, 240, 255, 0.3);
+}
+
+/* 5.1 Form Side (Occupies Left by default, slides Right in Register Mode) */
+.auth-form-side {
+  position: relative;
+  width: 50%;
+  min-height: 530px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 30px;
+  z-index: 2;
+  transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+  transform: translateX(0);
+}
+
+.cyber-auth-card.register-mode .auth-form-side {
+  transform: translateX(100%);
+}
+
+.auth-form-inner {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.auth-form-inner .eyebrow {
+  margin-bottom: 4px;
+}
+
+.auth-form-inner h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+  text-shadow: 0 0 14px var(--neon-cyan-glow);
+  margin-bottom: 14px;
+}
+
+/* 5.2 Sliding Overlay Side (Occupies Right by default, slides Left in Register Mode) */
+.auth-overlay-side {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 5;
+  transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+  transform: translateX(0);
+}
+
+.cyber-auth-card.register-mode .auth-overlay-side {
+  transform: translateX(-100%);
+}
+
+.auth-overlay-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #091a33 0%, #0048b8 45%, #00d2ff 100%);
+  box-shadow: inset 0 0 45px rgba(0, 240, 255, 0.4);
+}
+
+.overlay-grid-fx {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.35;
+}
+
+.overlay-circuit-fx {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* 5.3 Overlay Content Panels (Cross-Fade Animations) */
+.overlay-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 32px;
+  color: #FFFFFF;
+  transition: opacity 0.45s ease, transform 0.5s ease;
+}
+
+.overlay-shield-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.7);
+  animation: pulse-ring 2.2s ease-in-out infinite;
+}
+
+.overlay-panel h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0 0 12px;
+  text-shadow: 0 0 16px rgba(0, 240, 255, 0.7);
+}
+
+.overlay-panel p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 24px;
+  max-width: 290px;
+  font-family: var(--font-display);
+}
+
+/* In Login mode: panel 1 is visible */
+.overlay-panel-login {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.cyber-auth-card.register-mode .overlay-panel-login {
+  opacity: 0;
+  transform: translateX(-24%);
+  pointer-events: none;
+}
+
+/* In Register mode: panel 2 is visible */
+.overlay-panel-register {
+  opacity: 0;
+  transform: translateX(24%);
+  pointer-events: none;
+}
+
+.cyber-auth-card.register-mode .overlay-panel-register {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* Slider Ghost Button */
+.slider-toggle-btn {
+  padding: 12px 34px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: transparent;
+  border: 1.5px solid #FFFFFF;
+  border-radius: 30px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.22s ease;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+}
+
+.slider-toggle-btn:hover {
+  background: #FFFFFF;
+  color: #051020;
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.85);
+  transform: translateY(-2px);
+}
+
+.slider-toggle-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* 5.4 Form Controls & Inputs */
+.identifier-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 9px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: rgba(10, 18, 32, 0.6);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border-radius: var(--btn-radius);
+  transition: all 0.2s ease;
+}
+
+.toggle-btn.active {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 14px var(--neon-cyan-glow);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  width: 100%;
+  text-align: left;
+}
+
+.auth-form label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+}
+
+.auth-form input {
+  background: rgba(14, 25, 45, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.7rem 0.85rem;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  outline: none;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.auth-form input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 16px var(--neon-cyan-glow);
+  background: rgba(18, 32, 58, 0.85);
+}
+
+.auth-error {
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin: 0.25rem 0 0;
+  text-shadow: 0 0 8px var(--red-glow);
+}
+
+.auth-toggle-line {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  display: none; /* Handled smoothly by sliding overlay on desktop */
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--neon-cyan);
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0;
+  margin-left: 0.35rem;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+.btn-link:hover {
+  color: #FFFFFF;
+  text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+#guest-btn {
+  margin-top: 1rem;
+  width: 100%;
+}
+
+#forgot-password-btn {
+  margin-top: 2px;
+  align-self: flex-start;
+  margin-left: 0;
+}
+
+#forgot-back-btn {
+  margin-top: 14px;
+  max-width: 320px;
+}
+
+/* --------------------------------------------------------------------------
+   6. ADMIN DASHBOARD
+   -------------------------------------------------------------------------- */
+.admin-table-wrap {
+  width: min(740px, 92vw);
+  margin: 1.5rem auto;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--btn-radius);
+  background: var(--bg-panel);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+#admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+#admin-table thead th {
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  color: var(--neon-cyan);
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1.5px solid var(--line);
+  background: rgba(0, 240, 255, 0.05);
+}
+
+#admin-table tbody td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+}
+
+#admin-table tbody tr:hover td {
+  background: rgba(0, 240, 255, 0.06);
+}
+
+#admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#admin-logout-btn {
+  max-width: 240px;
+  margin-top: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   7. RESPONSIVE OPTIMIZATIONS & ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .screen {
+    padding: 16px 12px;
+  }
+
+  .cyber-auth-card {
+    flex-direction: column;
+    width: 94vw;
+    min-height: auto;
+    border-radius: 12px;
+  }
+
+  .auth-form-side {
+    width: 100%;
+    min-height: auto;
+    transform: none !important;
+    padding: 28px 18px;
+  }
+
+  .auth-overlay-side {
+    display: none;
+  }
+
+  .auth-toggle-line {
+    display: block;
+  }
+
+  #hud {
+    gap: 14px;
+    padding: 8px 12px;
+  }
+
+  .hud-value {
+    font-size: 18px;
+  }
+
+  #play-field {
+    height: 480px;
+  }
+
+  #level-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #firewall-line {
+    animation: none;
+    opacity: 0.85;
+  }
+}
